@@ -1,0 +1,30 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.ehcache.org/v3"
+        xsi:schemaLocation="http://www.ehcache.org/v3 http://www.ehcache.org/schema/ehcache-core-3.0.xsd">
+
+    <!-- Regions des entites : nom complet de la classe -->
+    <cache alias="com.example.model.Auteur">
+        <expiry><ttl unit="minutes">60</ttl></expiry>
+        <heap unit="entries">1000</heap>
+    </cache>
+
+    <cache alias="com.example.model.Livre">
+        <expiry><ttl unit="minutes">60</ttl></expiry>
+        <heap unit="entries">1000</heap>
+    </cache>
+
+    <!-- Region de la COLLECTION Auteur.livres (les collections ne sont pas cachees par defaut) -->
+    <cache alias="com.example.model.Auteur.livres">
+        <expiry><ttl unit="minutes">60</ttl></expiry>
+        <heap unit="entries">1000</heap>
+    </cache>
+
+    <!-- Regions du cache de requetes (noms utilises par Hibernate 5.3+) -->
+    <cache alias="default-query-results-region">
+        <heap unit="entries">10000</heap>
+    </cache>
+
+    <cache alias="default-update-timestamps-region">
+        <heap unit="entries">10000</heap>
+    </cache>
+</config>
